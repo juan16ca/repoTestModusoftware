@@ -1,0 +1,26 @@
+  version: '3.8'
+  services:
+    mysql-db:
+      image: mysql:8.0
+      container_name: mysql-container
+      environment:
+        MYSQL_ROOT_PASSWORD: root
+        MYSQL_DATABASE: db_test
+        MYSQL_USER: root
+        MYSQL_PASSWORD: 12345678
+      ports:
+        - "3306:3306"
+
+    spring-app:
+      build:
+        context: .
+        dockerfile: Dockerfile
+      container_name: spring-container
+      ports:
+        - "8888:8888"
+      depends_on:
+        - mysql-db
+      environment:
+        SPRING_DATASOURCE_URL: jdbc:mysql://mysql-db:3306/db_test?autoReconnect=true&useSSL=false
+        SPRING_DATASOURCE_USERNAME: root
+        SPRING_DATASOURCE_PASSWORD: 12345678
