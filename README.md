@@ -1,6 +1,6 @@
 ### Comando para subir aplicación
 
-´´´./mvnw spring-boot:run´´´
+```./mvnw spring-boot:run```
 
 ### Ruta para ver documentación
 
